@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "youtube-music-analyzer"
+description = "Analyze YouTube music videos and output replication data for AI music tools (Minimax Music 3, ACE Step 1.5)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+# Version is sourced from youtube_music_analyzer/_version.py so there is a
+# single source of truth (audit issue #32).
+dynamic = ["version"]
+dependencies = [
+    "yt-dlp>=2024.1.5",
+    "librosa>=0.10.1",
+    "soundfile>=0.12.1",
+    "numpy>=1.26.0",
+    "scipy>=1.11.0",
+    "pydantic>=2.5.0",
+    "tqdm>=4.66.0",
+]
+
+[project.optional-dependencies]
+# Neural source separation (audit issue #31): demucs pulls in PyTorch
+# (hundreds of MB), so it is an *extra*, not a hard dependency — the code
+# already treats it as optional via ImportError fallback to spectral
+# separation. Install with: pip install "youtube-music-analyzer[separation]"
+separation = ["demucs>=4.0.0"]
+
+[project.scripts]
+youtube-music-analyzer = "youtube_music_analyzer.main:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "youtube_music_analyzer._version.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["youtube_music_analyzer*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

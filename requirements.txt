@@ -1,0 +1,12 @@
+# Core runtime dependencies (mirrors pyproject.toml [project.dependencies]).
+yt-dlp>=2024.1.5
+librosa>=0.10.1
+soundfile>=0.12.1
+numpy>=1.26.0
+scipy>=1.11.0
+pydantic>=2.5.0
+tqdm>=4.66.0
+
+# Optional neural source separation (audit #31): demucs is heavy (pulls in
+# PyTorch) and the pipeline falls back to spectral separation without it.
+# Install separately when needed:  pip install "demucs>=4.0.0"
